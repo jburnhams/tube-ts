@@ -1,5 +1,5 @@
 # The one job a PR waits for. Jobs queue for a runner far longer than they run, so everything a merge needs is in this
-# single Linux job, with the test suites one after another. Add checks as steps here, not as new jobs.
+# single Linux job. Test suites run one after another. Add checks as steps here, not as new jobs.
 name: CI
 
 on:
@@ -16,6 +16,7 @@ concurrency:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -24,10 +25,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run coverage
-      - run: npm run test:integration
+      - if: ${{ !cancelled() }}
+        run: npm run test:integration
       - name: Install Playwright browsers
         working-directory: docs
         run: npx playwright install --with-deps
-      - name: Docs tests
+      - if: ${{ !cancelled() }}
+        name: Docs tests
         working-directory: docs
         run: npx playwright test
