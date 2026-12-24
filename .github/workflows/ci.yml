@@ -17,17 +17,17 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
-    - uses: actions/setup-node@v7
-      with:
-        node-version: 26.x
-        cache: npm
-    - run: npm ci
-    - run: npm run coverage
-    - run: npm run test:integration
-    - name: Install Playwright browsers
-      working-directory: docs
-      run: npx playwright install --with-deps
-    - name: Docs tests
-      working-directory: docs
-      run: npx playwright test
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.x
+          cache: npm
+      - run: npm ci
+      - run: npm run coverage
+      - run: npm run test:integration
+      - name: Install Playwright browsers
+        working-directory: docs
+        run: npx playwright install --with-deps
+      - name: Docs tests
+        working-directory: docs
+        run: npx playwright test
