@@ -9,7 +9,7 @@ A production-ready template for creating npm libraries with TypeScript, comprehe
 - **Testing**: Node.js built-in test framework with coverage reporting
 - **Browser testing**: Automated browser bundle validation
 - **GitHub Actions CI/CD**:
-  - Multi-version Node.js testing (20.x, 22.x, 24.x, 25.x)
+  - Testing on Node.js 26
   - Automated version bumping and releases
   - NPM publishing with OIDC (no stored credentials)
   - GitHub Pages deployment for documentation
