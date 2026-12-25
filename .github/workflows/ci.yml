@@ -24,13 +24,14 @@ jobs:
           node-version: 26.x
           cache: npm
       - run: npm ci
-      - run: npm run coverage
-      - if: ${{ !cancelled() }}
-        run: npm run test:integration
-      - name: Install Playwright browsers
+      - id: setup
+        name: Install Playwright browsers
         working-directory: docs
         run: npx playwright install --with-deps
-      - if: ${{ !cancelled() }}
+      - run: npm run coverage
+      - if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: npm run test:integration
+      - if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         name: Docs tests
         working-directory: docs
         run: npx playwright test
